@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IdeaFlow | Executive Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;900&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#283044",
+                    "primary-fixed-dim": "#ffb68b",
+                    "on-error-container": "#ffdad6",
+                    "on-background": "#dae2fd",
+                    "on-primary-fixed-variant": "#753400",
+                    "surface": "#0b1326",
+                    "surface-dim": "#0b1326",
+                    "on-secondary-fixed-variant": "#004c69",
+                    "surface-container": "#171f33",
+                    "error": "#ffb4ab",
+                    "on-error": "#690005",
+                    "surface-container-lowest": "#060e20",
+                    "surface-bright": "#31394d",
+                    "inverse-primary": "#994700",
+                    "secondary": "#7bd0ff",
+                    "on-primary": "#522300",
+                    "secondary-container": "#00a6e0",
+                    "on-tertiary": "#003352",
+                    "primary-fixed": "#ffdbc8",
+                    "surface-container-highest": "#2d3449",
+                    "primary": "#ffb68b",
+                    "tertiary-container": "#00a8ff",
+                    "outline-variant": "#584235",
+                    "tertiary-fixed": "#cde5ff",
+                    "primary-container": "#ff7a00",
+                    "background": "#0b1326",
+                    "on-primary-container": "#5c2800",
+                    "inverse-surface": "#dae2fd",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#001e2c",
+                    "surface-container-high": "#222a3d",
+                    "on-tertiary-fixed-variant": "#004a75",
+                    "on-secondary-container": "#00374d",
+                    "surface-container-low": "#131b2e",
+                    "secondary-fixed": "#c4e7ff",
+                    "on-secondary": "#00354a",
+                    "on-surface": "#dae2fd",
+                    "secondary-fixed-dim": "#7bd0ff",
+                    "on-tertiary-fixed": "#001d32",
+                    "on-tertiary-container": "#003a5c",
+                    "surface-tint": "#ffb68b",
+                    "tertiary": "#95ccff",
+                    "surface-variant": "#2d3449",
+                    "tertiary-fixed-dim": "#95ccff",
+                    "outline": "#a78b7c",
+                    "on-surface-variant": "#e0c0af",
+                    "on-primary-fixed": "#321200"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-padding-mobile": "16px",
+                    "stack-lg": "24px",
+                    "container-padding-desktop": "32px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "stack-md": "12px",
+                    "stack-sm": "4px",
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "lg": "32px",
+                    "md": "24px",
+                    "xl": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1280px) { .masonry-grid { column-count: 3; } }
+        @media (min-width: 1536px) { .masonry-grid { column-count: 4; } }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+
+        .idea-card-shadow {
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        .idea-card-shadow:hover {
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .backdrop-blur-custom {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 bg-surface-container-low shadow-sm flex flex-col py-xl px-md z-50 border-r border-outline-variant/20">
+<div class="mb-lg px-xs">
+<h1 class="text-headline-md font-headline-md font-bold text-primary leading-tight">IdeaFlow</h1>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider mt-base">Executive Suite</p>
+</div>
+<nav class="flex-grow space-y-base overflow-y-auto">
+<a class="flex items-center gap-md p-md rounded-xl text-primary font-bold border-r-4 border-primary bg-surface-container-highest transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span class="font-label-md text-label-md">Ideas</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Team</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-base pt-lg border-t border-outline-variant/30">
+<button class="w-full bg-[#FF7A00] text-on-primary-container py-md rounded-xl font-bold flex items-center justify-center gap-xs shadow-md hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Create New Idea
+            </button>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] z-40 bg-surface-container-low/80 backdrop-blur-md flex justify-between items-center h-20 px-margin-desktop ml-[280px] border-b border-outline-variant/10">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-xl pr-md py-xs bg-surface-container-lowest border-none rounded-full focus:ring-2 focus:ring-primary focus:bg-surface-container-low transition-all text-body-md outline-none text-on-surface placeholder-outline" placeholder="Search ideas, creators, or tags..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm">
+<button class="p-xs rounded-full hover:bg-surface-container-highest transition-all flex items-center justify-center relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border-2 border-surface-container-low"></span>
+</button>
+<button class="p-xs rounded-full hover:bg-surface-container-highest transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="apps">apps</span>
+</button>
+</div>
+<div class="flex items-center gap-md pl-lg border-l border-outline-variant/30">
+<div class="text-right hidden md:block">
+<p class="font-bold text-on-surface leading-none">Alex Rivera</p>
+<p class="text-label-md text-on-surface-variant">Content Director</p>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a creative professional in their 30s with a clean, approachable appearance, set against a soft blurred studio background with warm neutral lighting that matches a corporate and creative dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJDVtb0fzrYcKRo9bxCZgcBFpAigKJ4wrT1PXYUqCq0aimfgvrwnIEycWPPk28QzXXlN1_AOI0dQEQjKNgd45tawM7daVZ6AJLNq8UvPLiNM2zE7rNd8a0vZexPipuyyZwKP4ShgeuNoUJq2byiIkAVmp5MSoPhzxWaEKj--b6Tl9SotEy7DJvZKjco8V8a-IbFQc_glDvIWu1WRfd4ZCksuq8M_gCmzpe8tZVN4hWo1-kGOdO-va8D2d5gQYkqB_Xq2HyKvX2Yio"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[280px] pt-20 min-h-screen">
+<div class="max-w-[1600px] mx-auto px-margin-desktop py-lg">
+<!-- Greeting & Summary -->
+<section class="mb-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Welcome back, Alex!</h2>
+<p class="text-body-lg text-on-surface-variant mt-xs">Your creative pipeline is currently at 85% capacity. Here's what's happening.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-md py-sm rounded-xl border border-outline text-primary font-bold hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-xs px-md py-sm rounded-xl bg-primary text-on-primary font-bold hover:opacity-90 shadow-lg transition-all">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                            New Project
+                        </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<div class="p-md bg-surface-container-high rounded-xl idea-card-shadow border border-outline-variant/10 flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">Active Ideas</p>
+<p class="text-headline-sm font-bold text-on-surface">42</p>
+</div>
+</div>
+<div class="p-md bg-surface-container-high rounded-xl idea-card-shadow border border-outline-variant/10 flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="visibility">visibility</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">Total Impressions</p>
+<p class="text-headline-sm font-bold text-on-surface">124.5k</p>
+</div>
+</div>
+<div class="p-md bg-surface-container-high rounded-xl idea-card-shadow border border-outline-variant/10 flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="star">star</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">Avg. Engagement</p>
+<p class="text-headline-sm font-bold text-on-surface">8.4%</p>
+</div>
+</div>
+<div class="p-md bg-surface-container-high rounded-xl idea-card-shadow border border-outline-variant/10 flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="schedule">schedule</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">Scheduled Posts</p>
+<p class="text-headline-sm font-bold text-on-surface">12</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Creative Idea Library -->
+<section>
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Creative Idea Library</h3>
+<div class="flex items-center gap-md text-label-md font-bold uppercase tracking-widest text-on-surface-variant">
+<span class="text-primary border-b-2 border-primary pb-base cursor-pointer">Trending</span>
+<span class="hover:text-primary cursor-pointer transition-colors pb-base">Recent</span>
+<span class="hover:text-primary cursor-pointer transition-colors pb-base">Popular</span>
+</div>
+</div>
+<div class="masonry-grid">
+<!-- Idea Card 1 -->
+<div class="masonry-item">
+<div class="group bg-surface-container-high rounded-2xl overflow-hidden idea-card-shadow border border-outline-variant/10 transition-all duration-300">
+<div class="relative overflow-hidden aspect-[4/3]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern architecture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeTVMSFSpZjd0TdNRyw8oCw54zI5fD9JgF_gLYWvHMqmifzjhK6ffWdaxkzOtgmhslltvRgYWoyZe2RMexp7zQ90InRvKCdeZdjAx9JAGizc6P45yVQNmgnS6Mr6vweGaPYzfbjNsUEMcQFDotTwcJ0NA8s4xlLDoq5PI4RANcuRyo8wJmu60trG6lj_hRGFq4kvuYewJnKhI7QsVDER7BYAvzFXx3rq3WHQoG1wm_Klu7-vgpYLrX7DDe_VAqe7uJOngTdXytXhQ"/>
+<div class="absolute top-md left-md flex gap-xs">
+<span class="px-sm py-xs rounded-full bg-primary/90 backdrop-blur-custom text-on-primary text-label-md font-bold">Trending</span>
+</div>
+<div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-md">
+<button class="w-12 h-12 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-sm leading-snug">Modern Architecture Trends: The Rise of Brutalism 2024</h4>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="LeadCraft Studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAguchof_i1xYR2gCV_f4KH3RxwG00NZ_oAkyiz04YBFo7EO7flmWMFNS6_YUEn9fM3DC5bvgiZvGtHNi-tqvpg4k1T2G8LaHlpZuCSNoNNSfOJszdpRozker1mX8hYmkg-LR6L_pUIIYMzgOTPDcwDXAfKlPvI5-nO7e5qttNybgyn3-mEJqgGTf6MbsobEtrZndZVkwTQ247X0AoDJ5JTSWjyXQnDA6_LE46JjfAUBZqs4LcCbfbhjYD4dKN6xXjKGXYtFITNVUU"/>
+</div>
+<span class="text-body-sm font-bold text-on-surface-variant">LeadCraft Studio</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+<span class="text-label-md">12.4k</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="favorite">favorite</span>
+<span class="text-label-md">842</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Idea Card 2 -->
+<div class="masonry-item">
+<div class="group bg-surface-container-high rounded-2xl overflow-hidden idea-card-shadow border border-outline-variant/10 transition-all duration-300">
+<div class="relative overflow-hidden aspect-square">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Minimalist UI kit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx7VTc6fr61bomgA65Oty1itXIKQqy6RNWpOvaMRHwzR7x_rgZIQWFIAEtc2rclVZ1eQQy3d3k4F3ot8id5h4IAv3jbJ1_FHYPCdBPux9HgqtrPtPNEIUZjsHBPXNbljZ4zs_o4OO1D-HBQyAkdO3CZAsyLt8f0klosJCXAQ2xsShKcDmIkmxCORbABmGrn96er0VPhrxo-iyX7KTWU3SyDsJ5a8FVs08AuehX7iQrccsqczAGowZgK8ONypLEI9T5D9CQ54ub8Oc"/>
+<div class="absolute top-md left-md flex gap-xs">
+<span class="px-sm py-xs rounded-full bg-secondary-container/90 backdrop-blur-custom text-on-secondary-container text-label-md font-bold">New</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-sm leading-snug">Minimalist UI Kits for Saas Dashboards</h4>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Design Flow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHCeK97hPKp_IDJTPqy0GV7TExMGiOZBknac7l4AjyZLiCTQp-JyXLA8dAyX-3NTr8351Lqzvy_J8lCdSlXGBF7w2mWwtpKoqp2anznG1oyisgGtKKi7UtZH9mWMuFoc99kenMGtiDc513mGZYUSx7K7kfo5W6cAJQHp24u99--mv_spulccu-pu0XLmCKKUJ9Vq9cMJZjpLxw7Grl4DkRRrNQgT_sPiYZsJqEhN6zTJ47YGTg89sGw7ZpN-L9ikrv8vPNemZl8uk"/>
+</div>
+<span class="text-body-sm font-bold text-on-surface-variant">Design Flow</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+<span class="text-label-md">4.2k</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="favorite">favorite</span>
+<span class="text-label-md">156</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Idea Card 3 -->
+<div class="masonry-item">
+<div class="group bg-surface-container-high rounded-2xl overflow-hidden idea-card-shadow border border-outline-variant/10 transition-all duration-300">
+<div class="relative overflow-hidden aspect-[3/4]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Marketing strategy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-M_ECVozfNnpTLGJk_OI3OLX_F9LLG9RC2naKi-FgmNWYsvXANIZbkJqXYEd-gMNNd7WxnruOo9LnU33w1_fxAfcyVrodrvLTCjfjKxqZlHrjsOiuJQpS8VoaGTMS2pfONES4ZZupdL3VLQ2yXFJUTf5VIMhRqy2vtmKkuVNDT4GJPuYOWuvT2ffjv02r3FJlfT_1pTAjLiquqe-zkAn6xj_lYuzFKujgAbaVs3GVF_zY89FpHTQfWeRuhiiQ-W068qECODDInI0"/>
+<div class="absolute top-md left-md flex gap-xs">
+<span class="px-sm py-xs rounded-full bg-tertiary-container/90 backdrop-blur-custom text-on-tertiary-container text-label-md font-bold">Draft</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-sm leading-snug">Social Media Strategy: Q4 Content Roadmap</h4>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Marketing Hub" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjS49G53SDA1yHKxyMM9aSusI11KD6-hdNFunP-nvpZOeFmksZbDYO8WiMMJs303xfzqvMQ2fjbe_JkGx_VFBU4zb68r5w_BxuJCF8NmQEtetpAO3eexdyDOA6ADEFmanVmewg1C7TgMs9-00qdQc_CxYszJvhS0bqi9aBMOaQAk_75y35tMQbaJifF1XepnzpCXf94PhK5pXVm5FK8aih7eAQEt-gH6D23US-CIX6HRBkva6iLaTtd37RQurXCCAxzsCLw4HC1VM"/>
+</div>
+<span class="text-body-sm font-bold text-on-surface-variant">Marketing Hub</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+<span class="text-label-md">2.1k</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="favorite">favorite</span>
+<span class="text-label-md">89</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Idea Card 4 -->
+<div class="masonry-item">
+<div class="group bg-surface-container-high rounded-2xl overflow-hidden idea-card-shadow border border-outline-variant/10 transition-all duration-300">
+<div class="relative overflow-hidden aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWBF2qXHG_aw3H8etx9WajW7qSlNgbdjW7vcjquo64LNZvUxoTsWlw8bEVJbTQoHTtHG4OuwKw0Z-cq1cjOj0sCuQK_2s_JXRFdsWbcdAStCkl5qKoKEKXPOO66szNIjnKxWXNxammCYCQTnsaOCRC2vgUYkwmqyCvmq_odPTaVnFxWH7q_-ioRY3Bs-L-UD-a2JxGB-xZ7XcaHqAqINc4L9rRKUnC9bn4ezg4xV7BW9Rsm2hWypZJzkQxY3IP9mqn7CoiHfGdNEI"/>
+</div>
+<div class="p-md">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-sm leading-snug">The Future of Remote Collaboration Tools</h4>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="person">person</span>
+</div>
+<span class="text-body-sm font-bold text-on-surface-variant">Tech Insights</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+<span class="text-label-md">18.7k</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="favorite">favorite</span>
+<span class="text-label-md">2.4k</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Idea Card 5 -->
+<div class="masonry-item">
+<div class="group bg-surface-container-high rounded-2xl overflow-hidden idea-card-shadow border border-outline-variant/10 transition-all duration-300">
+<div class="relative overflow-hidden aspect-[4/5]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="AI Content" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKpVKdPwxu-i_3zjqCYbFXc6gpakCk7EszJjpRiX2OdiFCVA0jD9-aAD4lXq6NzxQsE4ZogA7lukr6nSo4gm-s8nsNFCBWeJeqbDg38zK7MRxiIeAquY7o62VA9sUKMEQO8OXeMgCEby2FMeRYfGbnQ6y9iszudlDxsFO6nJkJW6y-isV75ZA7U2-oTL8e_jvm9E3HFOD15fABAJAdt-9R6_1MyvfMkp4KFLPs6p7ozB5GL43CDLj1typvcDgJbT6ZdZdvWi9IerE"/>
+<div class="absolute top-md left-md flex gap-xs">
+<span class="px-sm py-xs rounded-full bg-primary/90 backdrop-blur-custom text-on-primary text-label-md font-bold">Featured</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-sm leading-snug">AI-Driven Content Creation: A Practical Guide</h4>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Future Lab" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXJyDW-35K_X_1X9JZFGrP4VFUwBqyvKZrouc_lt2El_GokfwdSLdzmrHaWHQK2PmwbTuBDqlqShGfuahsJgA0jBoa21WKHEw3MzL1AqTofd8j-VsU_fCGn_fprcpBS_ePAZBGUcmNG2Qrw4uoRXs6CSurzbu2pSJOt7B3HGhWAQjYbFHHrjtS5-kYUn2LYbJ7XC_4JdS8dc57PqdDjZTljS0PCBbfPRiEQd5G6pPCCbCWls5f_kDspAnMZapjDBm0IEU6KS8GH1M"/>
+</div>
+<span class="text-body-sm font-bold text-on-surface-variant">Future Lab</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+<span class="text-label-md">32.1k</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="favorite">favorite</span>
+<span class="text-label-md">5.2k</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Idea Card 6 -->
+<div class="masonry-item">
+<div class="group bg-surface-container-high rounded-2xl overflow-hidden idea-card-shadow border border-outline-variant/10 transition-all duration-300">
+<div class="relative overflow-hidden aspect-[16/10]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Color psychology" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq13ieufy4VwAKyFkOfleJLf4MkvlzyjN359tr4JGx-nbsUEyDZuHK5uvOtigmExZj5sGU7ePhK4h0tbfUYB5nev-_2sBtJEPahYeiu1u0M_e1Z9Ruv7mOWocKhGibTyRqvpAon5Q1c_cRZzwlVjdB87h1mbcXHaIl1aMF1LYE4bp0NyBkc_SB4DBX0pjOjGcViOVxZ_eVqwus2VM5XgmZZC-tB-ysCzw-mpbcsrnDzHqwvzhs0bw8w3TMg52wUsLWd0Tk4kt7QDA"/>
+</div>
+<div class="p-md">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-sm leading-snug">Color Psychology in Brand Identity</h4>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="palette">palette</span>
+</div>
+<span class="text-body-sm font-bold text-on-surface-variant">Studio Bloom</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+<span class="text-label-md">9.5k</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="favorite">favorite</span>
+<span class="text-label-md">412</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More Button -->
+<div class="flex justify-center mt-xl mb-xl">
+<button class="px-xl py-md rounded-full bg-primary text-on-primary font-bold hover:opacity-90 shadow-lg active:scale-95 transition-all">
+                        Load More Ideas
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<script>
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary');
+        });
+    </script>
+</body></html>

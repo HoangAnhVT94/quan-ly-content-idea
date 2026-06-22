@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QUẢN LÝ Ý TƯỞNG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#002045',
+        'primary-container': '#1a365d',
+        'on-primary': '#ffffff',
+        'on-primary-container': '#86a0cd',
+        secondary: '#1960a3',
+        'secondary-container': '#7db6ff',
+        'on-secondary': '#ffffff',
+        'on-secondary-container': '#00477f',
+        background: '#f8f9ff',
+        surface: '#f8f9ff',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#eff4ff',
+        'surface-container': '#e5eeff',
+        'surface-container-high': '#dce9ff',
+        'surface-container-highest': '#d4e4fc',
+        'surface-dim': '#ccdbf4',
+        'on-surface': '#0d1c2e',
+        'on-surface-variant': '#43474e',
+        outline: '#74777f',
+        'outline-variant': '#c4c6cf',
+        'inverse-surface': '#223144',
+        'inverse-on-surface': '#eaf1ff',
+        error: '#ba1a1a',
+        'error-container': '#ffdad6',
+        orange: '#FF7A00',
+        // dark mode
+        'dark-surface': '#0b1326',
+        'dark-surface-container': '#171f33',
+        'dark-surface-container-high': '#222a3d',
+        'dark-surface-container-highest': '#2d3449',
+        'dark-on-surface': '#dae2fd',
+        'dark-primary': '#ffb68b',
+        'dark-primary-container': '#ff7a00',
+      },
+      fontFamily: {
+        headline: ['Hanken Grotesk', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
+      },
+      borderRadius: {
+        card: '16px',
+        btn: '8px',
+        chip: '9999px',
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; }
+  h1,h2,h3,h4,h5 { font-family: 'Hanken Grotesk', sans-serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; font-size: 20px; }
+  .fill-icon { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #c4c6cf; border-radius: 4px; }
+
+  /* Card shadow */
+  .card-shadow { box-shadow: 0 2px 8px rgba(0,32,69,0.06), 0 1px 3px rgba(0,32,69,0.04); transition: box-shadow 0.2s, transform 0.2s; }
+  .card-shadow:hover { box-shadow: 0 8px 24px rgba(0,32,69,0.12), 0 2px 8px rgba(0,32,69,0.06); transform: translateY(-2px); }
+
+  /* Masonry */
+  .masonry { columns: 1; column-gap: 16px; }
+  @media(min-width:768px) { .masonry { columns: 2; } }
+  @media(min-width:1280px) { .masonry { columns: 3; } }
+  @media(min-width:1600px) { .masonry { columns: 4; } }
+  .masonry-item { break-inside: avoid; margin-bottom: 16px; }
+
+  /* Sidebar active */
+  .nav-active { background: #dce9ff; color: #002045; font-weight: 700; border-right: 3px solid #002045; }
+  .nav-item { color: #43474e; transition: all 0.15s; border-right: 3px solid transparent; }
+  .nav-item:hover { background: #e5eeff; color: #002045; }
+
+  /* Dark mode overrides */
+  .dark body { background: #0b1326; color: #dae2fd; }
+  .dark .card-shadow { box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .dark .card-shadow:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+  .dark .nav-active { background: #222a3d; color: #ffb68b; border-color: #ff7a00; }
+  .dark .nav-item { color: #8a9bb5; }
+  .dark .nav-item:hover { background: #171f33; color: #dae2fd; }
+
+  /* Modal */
+  .modal-backdrop { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+
+  /* Platform badge colors */
+  .badge-youtube { background: #fff0f0; color: #c62828; }
+  .badge-tiktok { background: #f0f0ff; color: #1a1a2e; }
+  .badge-reels { background: #fff0fa; color: #8e1f8e; }
+  .badge-all { background: #e5eeff; color: #002045; }
+
+  /* Status badge */
+  .status-idea { background: #e5eeff; color: #1960a3; }
+  .status-inprogress { background: #fff3e0; color: #e65100; }
+  .status-filmed { background: #e8f5e9; color: #2e7d32; }
+  .status-published { background: #e8eaf6; color: #283593; }
+
+  /* Priority dot */
+  .priority-high { background: #e53935; }
+  .priority-medium { background: #fb8c00; }
+  .priority-low { background: #43a047; }
+
+  /* Quick capture pulse */
+  @keyframes pulse-ring { 0%{transform:scale(1);opacity:0.8} 50%{transform:scale(1.15);opacity:0.4} 100%{transform:scale(1);opacity:0.8} }
+  .pulse { animation: pulse-ring 2s ease-in-out infinite; }
+
+  /* Slide-in modal */
+  @keyframes slide-up { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+  .slide-up { animation: slide-up 0.25s ease-out; }
+
+  /* Input focus */
+  input:focus, textarea:focus, select:focus { outline: 2px solid #002045; outline-offset: 2px; }
+  .dark input:focus, .dark textarea:focus, .dark select:focus { outline-color: #ff7a00; }
+
+  /* Toggle switch */
+  .toggle-track { transition: background 0.2s; }
+  .toggle-thumb { transition: transform 0.2s; }
+
+  /* Sidebar collapsed */
+  .sidebar-collapsed { width: 68px !important; }
+  .sidebar-collapsed .nav-label { display: none; }
+  .sidebar-collapsed .logo-text { display: none; }
+  .sidebar-collapsed .sidebar-cta-text { display: none; }
+</style>
+</head>
+<body class="bg-background text-on-surface">
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="sidebar" class="w-[260px] h-screen fixed left-0 top-0 flex flex-col z-50 transition-all duration-300 border-r border-outline-variant/30"
+  style="background: var(--sidebar-bg, #ffffff)">
+
+  <!-- Logo -->
+  <div class="flex items-center gap-3 px-5 py-5 border-b border-outline-variant/20">
+    <div class="w-9 h-9 rounded-btn flex items-center justify-center flex-shrink-0" style="background:#FF7A00">
+      <span class="material-symbols-outlined fill-icon text-white" style="font-size:20px">lightbulb</span>
+    </div>
+    <div class="logo-text overflow-hidden">
+      <h1 class="text-[15px] font-headline font-bold text-primary leading-tight whitespace-nowrap">QUẢN LÝ Ý TƯỞNG</h1>
+      <p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Content Creator</p>
+    </div>
+    <button id="btn-collapse" class="ml-auto p-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors">
+      <span class="material-symbols-outlined" style="font-size:18px">menu</span>
+    </button>
+  </div>
+
+  <!-- Quick Capture CTA -->
+  <div class="px-4 py-4">
+    <button id="btn-add-main" class="w-full flex items-center gap-2 px-4 py-3 rounded-card font-bold text-white text-sm transition-all hover:opacity-90 active:scale-95 shadow-md"
+      style="background:#FF7A00">
+      <span class="material-symbols-outlined fill-icon" style="font-size:20px">add_circle</span>
+      <span class="sidebar-cta-text">Thêm ý tưởng</span>
+    </button>
+  </div>
+
+  <!-- Nav -->
+  <nav class="flex-1 overflow-y-auto px-3 space-y-1">
+    <button class="nav-item nav-active w-full flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm" data-view="dashboard" onclick="switchView(this)">
+      <span class="material-symbols-outlined flex-shrink-0">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+    </button>
+    <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm" data-view="all" onclick="switchView(this)">
+      <span class="material-symbols-outlined flex-shrink-0">grid_view</span>
+      <span class="nav-label">Tất cả ý tưởng</span>
+    </button>
+
+    <div class="px-3 pt-3 pb-1">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60 nav-label">Nền tảng</p>
+    </div>
+    <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm" data-view="youtube" onclick="switchView(this)">
+      <span class="material-symbols-outlined flex-shrink-0" style="color:#c62828">smart_display</span>
+      <span class="nav-label">YouTube</span>
+      <span id="count-youtube" class="ml-auto text-xs bg-surface-container-high px-2 py-0.5 rounded-chip nav-label">0</span>
+    </button>
+    <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm" data-view="tiktok" onclick="switchView(this)">
+      <span class="material-symbols-outlined flex-shrink-0" style="color:#1a1a2e">music_note</span>
+      <span class="nav-label">TikTok</span>
+      <span id="count-tiktok" class="ml-auto text-xs bg-surface-container-high px-2 py-0.5 rounded-chip nav-label">0</span>
+    </button>
+    <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm" data-view="reels" onclick="switchView(this)">
+      <span class="material-symbols-outlined flex-shrink-0" style="color:#8e1f8e">video_camera_back</span>
+      <span class="nav-label">Reels</span>
+      <span id="count-reels" class="ml-auto text-xs bg-surface-container-high px-2 py-0.5 rounded-chip nav-label">0</span>
+    </button>
+
+    <div class="px-3 pt-3 pb-1">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60 nav-label">Trạng thái</p>
+    </div>
+    <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm" data-view="status-idea" onclick="switchView(this)">
+      <span class="material-symbols-outlined flex-shrink-0" style="color:#1960a3">lightbulb</span>
+      <span class="nav-label">Ý tưởng</span>
+    </button>
+    <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm" data-view="status-inprogress" onclick="switchView(this)">
+      <span class="material-symbols-outlined flex-shrink-0" style="color:#e65100">edit_note</span>
+      <span class="nav-label">Đang làm</span>
+    </button>
+    <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm" data-view="status-filmed" onclick="switchView(this)">
+      <span class="material-symbols-outlined flex-shrink-0" style="color:#2e7d32">videocam</span>
+      <span class="nav-label">Đã quay</span>
+    </button>
+    <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm" data-view="status-published" onclick="switchView(this)">
+      <span class="material-symbols-outlined flex-shrink-0" style="color:#283593">rocket_launch</span>
+      <span class="nav-label">Đã đăng</span>
+    </button>
+  </nav>
+
+  <!-- Bottom -->
+  <div class="px-3 py-4 border-t border-outline-variant/20 space-y-1">
+    <!-- Dark mode toggle -->
+    <div class="flex items-center gap-3 px-3 py-2.5">
+      <span class="material-symbols-outlined flex-shrink-0 text-on-surface-variant" style="font-size:20px">dark_mode</span>
+      <span class="nav-label text-sm text-on-surface-variant flex-1">Dark mode</span>
+      <button id="dark-toggle" onclick="toggleDark()" class="relative w-10 h-5 rounded-chip toggle-track bg-outline-variant nav-label">
+        <span id="dark-thumb" class="toggle-thumb absolute top-0.5 left-0.5 w-4 h-4 rounded-chip bg-white shadow"></span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ TOP BAR ============ -->
+<header id="topbar" class="fixed top-0 right-0 z-40 flex items-center gap-4 px-6 h-16 border-b border-outline-variant/20 transition-all duration-300"
+  style="left:260px; background: rgba(248,249,255,0.85); backdrop-filter: blur(12px);">
+  <!-- Search -->
+  <div class="relative flex-1 max-w-md">
+    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+    <input id="search-input" type="text" placeholder="Tìm ý tưởng..." oninput="renderIdeas()"
+      class="w-full pl-10 pr-4 py-2 rounded-chip bg-surface-container-low border border-outline-variant/40 text-sm focus:border-primary transition-colors"/>
+  </div>
+
+  <!-- Filter status -->
+  <div class="flex items-center gap-2">
+    <select id="filter-status" onchange="renderIdeas()"
+      class="text-sm border border-outline-variant/40 rounded-btn px-3 py-2 bg-surface-container-low text-on-surface cursor-pointer">
+      <option value="">Tất cả trạng thái</option>
+      <option value="idea">Ý tưởng</option>
+      <option value="inprogress">Đang làm</option>
+      <option value="filmed">Đã quay</option>
+      <option value="published">Đã đăng</option>
+    </select>
+
+    <!-- Sort -->
+    <select id="sort-by" onchange="renderIdeas()"
+      class="text-sm border border-outline-variant/40 rounded-btn px-3 py-2 bg-surface-container-low text-on-surface cursor-pointer">
+      <option value="newest">Mới nhất</option>
+      <option value="oldest">Cũ nhất</option>
+      <option value="priority">Ưu tiên</option>
+      <option value="title">Tên A-Z</option>
+    </select>
+
+    <!-- View toggle -->
+    <div class="flex items-center border border-outline-variant/40 rounded-btn overflow-hidden">
+      <button id="view-grid" onclick="setLayout('grid')" title="Lưới"
+        class="p-2 bg-primary text-white">
+        <span class="material-symbols-outlined" style="font-size:18px">grid_view</span>
+      </button>
+      <button id="view-list" onclick="setLayout('list')" title="Danh sách"
+        class="p-2 text-on-surface-variant hover:bg-surface-container-high">
+        <span class="material-symbols-outlined" style="font-size:18px">list</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Right: count + add btn -->
+  <div class="flex items-center gap-3 ml-auto">
+    <span id="result-count" class="text-sm text-on-surface-variant"></span>
+    <button onclick="openModal()" class="flex items-center gap-2 px-4 py-2 rounded-btn text-sm font-bold text-white transition-all hover:opacity-90 active:scale-95 shadow"
+      style="background:#FF7A00">
+      <span class="material-symbols-outlined" style="font-size:18px">add</span>
+      Thêm nhanh
+    </button>
+  </div>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main id="main-content" class="transition-all duration-300 pt-16 min-h-screen" style="margin-left:260px">
+  <div class="max-w-[1600px] mx-auto px-6 py-6">
+
+    <!-- DASHBOARD VIEW -->
+    <div id="view-dashboard">
+      <!-- Welcome -->
+      <div class="mb-6">
+        <h2 class="text-2xl font-headline font-bold text-primary">Xin chào, Nhà sáng tạo! 👋</h2>
+        <p class="text-sm text-on-surface-variant mt-1">Ý tưởng hay đang chờ bạn ghi lại. Đừng để nó bay đi mất.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8" id="stats-grid">
+        <!-- rendered by JS -->
+      </div>
+
+      <!-- Pipeline -->
+      <div class="mb-8">
+        <h3 class="text-base font-headline font-bold text-on-surface mb-4">Pipeline sản xuất</h3>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="pipeline-grid">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Recent ideas -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-headline font-bold text-on-surface">Ý tưởng gần đây</h3>
+          <button onclick="switchViewByName('all')" class="text-sm text-secondary hover:underline font-medium">Xem tất cả →</button>
+        </div>
+        <div id="recent-ideas" class="masonry"></div>
+      </div>
+    </div>
+
+    <!-- IDEAS VIEW -->
+    <div id="view-ideas" class="hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="ideas-title" class="text-2xl font-headline font-bold text-primary">Tất cả ý tưởng</h2>
+      </div>
+      <div id="ideas-container" class="masonry"></div>
+      <div id="empty-state" class="hidden flex flex-col items-center justify-center py-24 text-center">
+        <div class="w-20 h-20 rounded-full bg-surface-container-high flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-on-surface-variant" style="font-size:40px">lightbulb</span>
+        </div>
+        <h3 class="text-lg font-headline font-bold text-on-surface mb-2">Chưa có ý tưởng nào</h3>
+        <p class="text-sm text-on-surface-variant mb-6">Bắt đầu bằng cách thêm ý tưởng đầu tiên của bạn!</p>
+        <button onclick="openModal()" class="flex items-center gap-2 px-5 py-2.5 rounded-btn text-sm font-bold text-white hover:opacity-90 transition-all"
+          style="background:#FF7A00">
+          <span class="material-symbols-outlined" style="font-size:18px">add</span>
+          Thêm ý tưởng đầu tiên
+        </button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ============ FLOATING QUICK CAPTURE ============ -->
+<button id="fab" onclick="openQuickCapture()"
+  title="Bắt ý tưởng nhanh (Ctrl+Space)"
+  class="fixed bottom-8 right-8 w-14 h-14 rounded-chip shadow-lg flex items-center justify-center text-white z-30 pulse transition-all hover:scale-110 active:scale-95"
+  style="background:#FF7A00">
+  <span class="material-symbols-outlined fill-icon" style="font-size:26px">bolt</span>
+</button>
+
+<!-- ============ QUICK CAPTURE MODAL ============ -->
+<div id="quick-capture" class="fixed inset-0 z-50 hidden flex items-end justify-center pb-8 px-4" style="background:rgba(0,0,0,0.3)" onclick="closeQuickCapture(event)">
+  <div class="slide-up w-full max-w-lg bg-surface-container-lowest rounded-card shadow-2xl p-5 border border-outline-variant/30" onclick="event.stopPropagation()">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="material-symbols-outlined fill-icon" style="color:#FF7A00;font-size:22px">bolt</span>
+      <h3 class="font-headline font-bold text-base text-on-surface">Bắt ý tưởng nhanh</h3>
+      <button onclick="closeQuickCapture()" class="ml-auto text-on-surface-variant hover:text-error">
+        <span class="material-symbols-outlined" style="font-size:20px">close</span>
+      </button>
+    </div>
+    <textarea id="quick-text" rows="3" placeholder="Gõ ý tưởng vào đây... (Enter để lưu nhanh)"
+      class="w-full text-sm bg-surface-container-low border border-outline-variant/40 rounded-btn px-3 py-2 resize-none focus:border-primary transition-colors"
+      onkeydown="quickCaptureKey(event)"></textarea>
+    <div class="flex items-center gap-2 mt-3">
+      <div class="flex gap-2 flex-1">
+        <button onclick="quickSave('youtube')" class="flex-1 flex items-center justify-center gap-1 px-3 py-2 rounded-btn text-xs font-bold border-2 transition-all hover:bg-red-50" style="border-color:#c62828;color:#c62828">
+          <span class="material-symbols-outlined" style="font-size:14px">smart_display</span> YouTube
+        </button>
+        <button onclick="quickSave('tiktok')" class="flex-1 flex items-center justify-center gap-1 px-3 py-2 rounded-btn text-xs font-bold border-2 transition-all hover:bg-indigo-50" style="border-color:#1a1a2e;color:#1a1a2e">
+          <span class="material-symbols-outlined" style="font-size:14px">music_note</span> TikTok
+        </button>
+        <button onclick="quickSave('reels')" class="flex-1 flex items-center justify-center gap-1 px-3 py-2 rounded-btn text-xs font-bold border-2 transition-all hover:bg-purple-50" style="border-color:#8e1f8e;color:#8e1f8e">
+          <span class="material-symbols-outlined" style="font-size:14px">video_camera_back</span> Reels
+        </button>
+      </div>
+      <button onclick="quickSave('all')" class="px-4 py-2 rounded-btn text-sm font-bold text-white transition-all hover:opacity-90" style="background:#FF7A00">
+        Lưu
+      </button>
+    </div>
+    <p class="text-xs text-on-surface-variant mt-2 text-center">Nhấn <kbd class="px-1.5 py-0.5 bg-surface-container rounded text-xs">Ctrl+Enter</kbd> để lưu nhanh</p>
+  </div>
+</div>
+
+<!-- ============ ADD/EDIT IDEA MODAL ============ -->
+<div id="idea-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" style="background:rgba(0,0,0,0.4)">
+  <div class="slide-up w-full max-w-2xl bg-surface-container-lowest rounded-card shadow-2xl border border-outline-variant/30 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="flex items-center gap-3 px-6 py-4 border-b border-outline-variant/20">
+      <span class="material-symbols-outlined text-primary fill-icon">lightbulb</span>
+      <h3 id="modal-title" class="font-headline font-bold text-lg text-on-surface">Thêm ý tưởng mới</h3>
+      <button onclick="closeModal()" class="ml-auto text-on-surface-variant hover:text-error transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="px-6 py-5 space-y-4">
+      <input type="hidden" id="idea-id"/>
+
+      <!-- Title -->
+      <div>
+        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1.5">Tiêu đề ý tưởng *</label>
+        <input type="text" id="idea-title" placeholder="VD: Top 10 công cụ AI cho content creator..."
+          class="w-full border border-outline-variant/40 rounded-btn px-4 py-2.5 text-sm bg-surface-container-low focus:border-primary transition-colors"/>
+      </div>
+
+      <!-- Hook / Mô tả -->
+      <div>
+        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1.5">Hook / Mô tả</label>
+        <textarea id="idea-desc" rows="3" placeholder="Câu mở đầu kéo người xem... hoặc ý tưởng chi tiết hơn"
+          class="w-full border border-outline-variant/40 rounded-btn px-4 py-2.5 text-sm bg-surface-container-low focus:border-primary transition-colors resize-none"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Platform -->
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1.5">Nền tảng</label>
+          <select id="idea-platform"
+            class="w-full border border-outline-variant/40 rounded-btn px-4 py-2.5 text-sm bg-surface-container-low focus:border-primary transition-colors cursor-pointer">
+            <option value="all">📌 Tất cả</option>
+            <option value="youtube">▶️ YouTube</option>
+            <option value="tiktok">🎵 TikTok</option>
+            <option value="reels">🎬 Reels</option>
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1.5">Trạng thái</label>
+          <select id="idea-status"
+            class="w-full border border-outline-variant/40 rounded-btn px-4 py-2.5 text-sm bg-surface-container-low focus:border-primary transition-colors cursor-pointer">
+            <option value="idea">💡 Ý tưởng</option>
+            <option value="inprogress">✏️ Đang làm</option>
+            <option value="filmed">🎥 Đã quay</option>
+            <option value="published">🚀 Đã đăng</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Priority -->
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1.5">Độ ưu tiên</label>
+          <select id="idea-priority"
+            class="w-full border border-outline-variant/40 rounded-btn px-4 py-2.5 text-sm bg-surface-container-low focus:border-primary transition-colors cursor-pointer">
+            <option value="high">🔴 Cao</option>
+            <option value="medium">🟡 Trung bình</option>
+            <option value="low">🟢 Thấp</option>
+          </select>
+        </div>
+
+        <!-- Tags -->
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1.5">Tags (dấu phẩy)</label>
+          <input type="text" id="idea-tags" placeholder="AI, Review, Tutorial..."
+            class="w-full border border-outline-variant/40 rounded-btn px-4 py-2.5 text-sm bg-surface-container-low focus:border-primary transition-colors"/>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div>
+        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1.5">Ghi chú thêm</label>
+        <textarea id="idea-notes" rows="2" placeholder="Tham khảo, link, nguồn cảm hứng..."
+          class="w-full border border-outline-variant/40 rounded-btn px-4 py-2.5 text-sm bg-surface-container-low focus:border-primary transition-colors resize-none"></textarea>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-outline-variant/20">
+      <button onclick="closeModal()" class="px-5 py-2.5 rounded-btn border border-outline-variant text-sm font-bold text-on-surface hover:bg-surface-container transition-colors">
+        Hủy
+      </button>
+      <button onclick="saveIdea()" class="px-5 py-2.5 rounded-btn text-sm font-bold text-white transition-all hover:opacity-90 shadow-md" style="background:#002045">
+        <span id="modal-save-text">Lưu ý tưởng</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 hidden">
+  <div class="flex items-center gap-2 px-5 py-3 rounded-card shadow-xl text-white text-sm font-medium" style="background:#002045">
+    <span class="material-symbols-outlined fill-icon" style="font-size:18px">check_circle</span>
+    <span id="toast-msg">Đã lưu!</span>
+  </div>
+</div>
+
+<!-- ============ DELETE CONFIRM ============ -->
+<div id="delete-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" style="background:rgba(0,0,0,0.4)">
+  <div class="slide-up bg-surface-container-lowest rounded-card shadow-2xl p-6 max-w-sm w-full border border-outline-variant/30">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center">
+        <span class="material-symbols-outlined" style="color:#ba1a1a;font-size:20px">delete</span>
+      </div>
+      <div>
+        <h3 class="font-headline font-bold text-base text-on-surface">Xóa ý tưởng?</h3>
+        <p class="text-xs text-on-surface-variant">Hành động này không thể hoàn tác.</p>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-btn border border-outline-variant text-sm font-bold text-on-surface hover:bg-surface-container transition-colors">Hủy</button>
+      <button id="confirm-delete-btn" class="flex-1 py-2.5 rounded-btn text-sm font-bold text-white transition-all hover:opacity-90" style="background:#ba1a1a">Xóa</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ DATA ============
+const STORAGE_KEY = 'qlyt_ideas_v1';
+let ideas = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let currentView = 'dashboard';
+let currentLayout = 'grid';
+let isDark = false;
+let isCollapsed = false;
+let deleteTargetId = null;
+
+// Sample ideas nếu chưa có gì
+if (ideas.length === 0) {
+  ideas = [
+    { id: uid(), title: '5 thói quen buổi sáng giúp tôi tạo content đều hơn', desc: '"Bạn có bao giờ ngồi trước camera mà không biết nói gì không?"', platform: 'youtube', status: 'idea', priority: 'high', tags: ['lifestyle','productivity'], notes: 'Tham khảo Matt D\'Avella', created: Date.now() - 86400000*2 },
+    { id: uid(), title: 'Review iPhone 16 Pro sau 30 ngày sử dụng thực tế', desc: 'Không phải unboxing, là honest review sau 1 tháng dùng thật', platform: 'youtube', status: 'inprogress', priority: 'high', tags: ['review','tech'], notes: '', created: Date.now() - 86400000 },
+    { id: uid(), title: 'POV: Làm content một mình không có team', desc: 'Show behind the scenes quay, edit, up bài chỉ một mình', platform: 'tiktok', status: 'filmed', priority: 'medium', tags: ['behindthescenes','solo'], notes: 'Quay xong rồi, chờ edit', created: Date.now() - 3600000*5 },
+    { id: uid(), title: 'Bí kíp lên 10k followers TikTok trong 60 ngày', desc: 'Chia sẻ chiến lược mình đã dùng thực tế, không lý thuyết', platform: 'tiktok', status: 'published', priority: 'low', tags: ['growth','tips'], notes: '', created: Date.now() - 86400000*7 },
+    { id: uid(), title: 'Ngày trong cuộc đời một content creator Việt Nam', desc: '6am - 10pm: Timeline thực của mình', platform: 'reels', status: 'idea', priority: 'medium', tags: ['dayinlife','creator'], notes: 'Quay vào cuối tuần', created: Date.now() - 3600000*2 },
+    { id: uid(), title: 'Top 7 app AI mà mọi content creator nên dùng 2024', desc: '"Tiết kiệm 10 giờ làm content mỗi tuần với những app này"', platform: 'youtube', status: 'inprogress', priority: 'high', tags: ['AI','tools'], notes: 'Làm script xong rồi', created: Date.now() - 3600000*10 },
+    { id: uid(), title: 'Transition trend đang viral - cách làm siêu đơn giản', desc: 'Dạy step by step, không cần app phức tạp', platform: 'reels', status: 'published', priority: 'low', tags: ['trend','tutorial'], notes: '', created: Date.now() - 86400000*3 },
+  ];
+  save();
+}
+
+// ============ UTILS ============
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(ideas)); }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.remove('hidden');
+  setTimeout(() => t.classList.add('hidden'), 2200);
+}
+
+// ============ DARK MODE ============
+function toggleDark() {
+  isDark = !isDark;
+  document.documentElement.classList.toggle('dark', isDark);
+  const track = document.getElementById('dark-toggle');
+  const thumb = document.getElementById('dark-thumb');
+  if (isDark) {
+    track.style.background = '#FF7A00';
+    thumb.style.transform = 'translateX(20px)';
+    // dark sidebar bg
+    document.getElementById('sidebar').style.setProperty('--sidebar-bg','#0f172a');
+    document.getElementById('sidebar').style.background = '#0f172a';
+    document.getElementById('topbar').style.background = 'rgba(11,19,38,0.85)';
+  } else {
+    track.style.background = '';
+    thumb.style.transform = '';
+    document.getElementById('sidebar').style.background = '#ffffff';
+    document.getElementById('topbar').style.background = 'rgba(248,249,255,0.85)';
+  }
+}
+
+// ============ SIDEBAR COLLAPSE ============
+document.getElementById('btn-collapse').addEventListener('click', () => {
+  isCollapsed = !isCollapsed;
+  const sb = document.getElementById('sidebar');
+  const main = document.getElementById('main-content');
+  const topbar = document.getElementById('topbar');
+  if (isCollapsed) {
+    sb.classList.add('sidebar-collapsed');
+    sb.style.width = '68px';
+    main.style.marginLeft = '68px';
+    topbar.style.left = '68px';
+  } else {
+    sb.classList.remove('sidebar-collapsed');
+    sb.style.width = '260px';
+    main.style.marginLeft = '260px';
+    topbar.style.left = '260px';
+  }
+});
+
+// ============ NAVIGATION ============
+function switchView(btn) {
+  const view = btn.dataset.view;
+  switchViewByName(view);
+  // update active nav
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('nav-active'));
+  btn.classList.add('nav-active');
+}
+function switchViewByName(view) {
+  currentView = view;
+  const dashEl = document.getElementById('view-dashboard');
+  const ideasEl = document.getElementById('view-ideas');
+  const titleEl = document.getElementById('ideas-title');
+
+  if (view === 'dashboard') {
+    dashEl.classList.remove('hidden');
+    ideasEl.classList.add('hidden');
+    renderDashboard();
+  } else {
+    dashEl.classList.add('hidden');
+    ideasEl.classList.remove('hidden');
+    const titles = {
+      all: 'Tất cả ý tưởng',
+      youtube: '▶️ YouTube',
+      tiktok: '🎵 TikTok',
+      reels: '🎬 Reels',
+      'status-idea': '💡 Ý tưởng',
+      'status-inprogress': '✏️ Đang làm',
+      'status-filmed': '🎥 Đã quay',
+      'status-published': '🚀 Đã đăng',
+    };
+    titleEl.textContent = titles[view] || 'Ý tưởng';
+    renderIdeas();
+  }
+}
+
+// ============ LAYOUT ============
+function setLayout(mode) {
+  currentLayout = mode;
+  document.getElementById('view-grid').className = mode === 'grid'
+    ? 'p-2 bg-primary text-white'
+    : 'p-2 text-on-surface-variant hover:bg-surface-container-high';
+  document.getElementById('view-list').className = mode === 'list'
+    ? 'p-2 bg-primary text-white'
+    : 'p-2 text-on-surface-variant hover:bg-surface-container-high';
+  renderIdeas();
+}
+
+// ============ FILTER IDEAS ============
+function getFilteredIdeas() {
+  const q = document.getElementById('search-input').value.toLowerCase().trim();
+  const filterStatus = document.getElementById('filter-status').value;
+  const sortBy = document.getElementById('sort-by').value;
+
+  let filtered = [...ideas];
+
+  // View filter
+  if (currentView === 'youtube') filtered = filtered.filter(i => i.platform === 'youtube');
+  else if (currentView === 'tiktok') filtered = filtered.filter(i => i.platform === 'tiktok');
+  else if (currentView === 'reels') filtered = filtered.filter(i => i.platform === 'reels');
+  else if (currentView === 'status-idea') filtered = filtered.filter(i => i.status === 'idea');
+  else if (currentView === 'status-inprogress') filtered = filtered.filter(i => i.status === 'inprogress');
+  else if (currentView === 'status-filmed') filtered = filtered.filter(i => i.status === 'filmed');
+  else if (currentView === 'status-published') filtered = filtered.filter(i => i.status === 'published');
+
+  // Status filter
+  if (filterStatus) filtered = filtered.filter(i => i.status === filterStatus);
+
+  // Search
+  if (q) filtered = filtered.filter(i =>
+    i.title.toLowerCase().includes(q) ||
+    (i.desc||'').toLowerCase().includes(q) ||
+    (i.tags||[]).some(t => t.toLowerCase().includes(q))
+  );
+
+  // Sort
+  if (sortBy === 'newest') filtered.sort((a,b) => b.created - a.created);
+  else if (sortBy === 'oldest') filtered.sort((a,b) => a.created - b.created);
+  else if (sortBy === 'priority') {
+    const order = {high:0, medium:1, low:2};
+    filtered.sort((a,b) => (order[a.priority]||1) - (order[b.priority]||1));
+  } else if (sortBy === 'title') filtered.sort((a,b) => a.title.localeCompare(b.title, 'vi'));
+
+  return filtered;
+}
+
+// ============ PLATFORM BADGE ============
+function platformBadge(platform) {
+  const map = {
+    youtube: { cls: 'badge-youtube', icon: 'smart_display', label: 'YouTube' },
+    tiktok:  { cls: 'badge-tiktok',  icon: 'music_note',    label: 'TikTok' },
+    reels:   { cls: 'badge-reels',   icon: 'video_camera_back', label: 'Reels' },
+    all:     { cls: 'badge-all',     icon: 'push_pin',      label: 'Đa nền tảng' },
+  };
+  const p = map[platform] || map.all;
+  return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-chip text-xs font-bold ${p.cls}">
+    <span class="material-symbols-outlined fill-icon" style="font-size:12px">${p.icon}</span>${p.label}
+  </span>`;
+}
+
+function statusBadge(status) {
+  const map = {
+    idea:        { cls: 'status-idea',        label: '💡 Ý tưởng' },
+    inprogress:  { cls: 'status-inprogress',  label: '✏️ Đang làm' },
+    filmed:      { cls: 'status-filmed',      label: '🎥 Đã quay' },
+    published:   { cls: 'status-published',   label: '🚀 Đã đăng' },
+  };
+  const s = map[status] || map.idea;
+  return `<span class="inline-flex items-center px-2 py-0.5 rounded-chip text-xs font-bold ${s.cls}">${s.label}</span>`;
+}
+
+function priorityDot(priority) {
+  const cls = { high: 'priority-high', medium: 'priority-medium', low: 'priority-low' }[priority] || 'priority-low';
+  return `<span class="inline-block w-2 h-2 rounded-full ${cls}" title="${priority}"></span>`;
+}
+
+function timeAgo(ts) {
+  const diff = Date.now() - ts;
+  if (diff < 60000) return 'vừa xong';
+  if (diff < 3600000) return Math.floor(diff/60000) + ' phút trước';
+  if (diff < 86400000) return Math.floor(diff/3600000) + ' giờ trước';
+  return Math.floor(diff/86400000) + ' ngày trước';
+}
+
+// ============ RENDER IDEA CARD ============
+function ideaCard(idea) {
+  const tags = (idea.tags||[]).map(t =>
+    `<span class="inline-block px-2 py-0.5 rounded-chip text-xs bg-surface-container text-on-surface-variant">#${t}</span>`
+  ).join('');
+
+  return `
+  <div class="masonry-item">
+    <div class="card-shadow bg-surface-container-lowest rounded-card border border-outline-variant/30 overflow-hidden group">
+      <div class="p-4">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            ${platformBadge(idea.platform)}
+            ${statusBadge(idea.status)}
+          </div>
+          ${priorityDot(idea.priority)}
+        </div>
+        <h4 class="font-headline font-bold text-sm text-on-surface mb-1.5 leading-snug">${escHtml(idea.title)}</h4>
+        ${idea.desc ? `<p class="text-xs text-on-surface-variant leading-relaxed mb-2 line-clamp-2">${escHtml(idea.desc)}</p>` : ''}
+        ${tags ? `<div class="flex flex-wrap gap-1 mb-2">${tags}</div>` : ''}
+        ${idea.notes ? `<div class="flex items-start gap-1 p-2 bg-surface-container rounded-btn text-xs text-on-surface-variant">
+          <span class="material-symbols-outlined flex-shrink-0" style="font-size:14px">sticky_note_2</span>
+          <span class="line-clamp-1">${escHtml(idea.notes)}</span>
+        </div>` : ''}
+      </div>
+      <div class="flex items-center justify-between px-4 py-2.5 border-t border-outline-variant/20 bg-surface-container-low/50">
+        <span class="text-xs text-on-surface-variant">${timeAgo(idea.created)}</span>
+        <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <button onclick="changeStatus('${idea.id}')" title="Đổi trạng thái"
+            class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors">
+            <span class="material-symbols-outlined" style="font-size:16px">swap_horiz</span>
+          </button>
+          <button onclick="editIdea('${idea.id}')" title="Chỉnh sửa"
+            class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors">
+            <span class="material-symbols-outlined" style="font-size:16px">edit</span>
+          </button>
+          <button onclick="askDelete('${idea.id}')" title="Xóa"
+            class="p-1.5 rounded hover:bg-error-container text-on-surface-variant hover:text-error transition-colors">
+            <span class="material-symbols-outlined" style="font-size:16px">delete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function ideaRow(idea) {
+  return `
+  <div class="flex items-center gap-4 px-4 py-3 bg-surface-container-lowest rounded-card border border-outline-variant/30 card-shadow mb-2 group">
+    ${priorityDot(idea.priority)}
+    <div class="flex-1 min-w-0">
+      <h4 class="font-bold text-sm text-on-surface truncate">${escHtml(idea.title)}</h4>
+      ${idea.desc ? `<p class="text-xs text-on-surface-variant truncate">${escHtml(idea.desc)}</p>` : ''}
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      ${platformBadge(idea.platform)}
+      ${statusBadge(idea.status)}
+      <span class="text-xs text-on-surface-variant">${timeAgo(idea.created)}</span>
+    </div>
+    <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+      <button onclick="changeStatus('${idea.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" style="font-size:16px">swap_horiz</span>
+      </button>
+      <button onclick="editIdea('${idea.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" style="font-size:16px">edit</span>
+      </button>
+      <button onclick="askDelete('${idea.id}')" class="p-1 rounded hover:bg-error-container text-on-surface-variant hover:text-error">
+        <span class="material-symbols-outlined" style="font-size:16px">delete</span>
+      </button>
+    </div>
+  </div>`;
+}
+
+function escHtml(str) {
+  return (str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ============ RENDER IDEAS VIEW ============
+function renderIdeas() {
+  if (currentView === 'dashboard') { renderDashboard(); return; }
+  const filtered = getFilteredIdeas();
+  const container = document.getElementById('ideas-container');
+  const empty = document.getElementById('empty-state');
+  const countEl = document.getElementById('result-count');
+
+  countEl.textContent = `${filtered.length} ý tưởng`;
+
+  if (filtered.length === 0) {
+    container.innerHTML = '';
+    container.classList.add('hidden');
+    empty.classList.remove('hidden');
+  } else {
+    empty.classList.add('hidden');
+    container.classList.remove('hidden');
+    if (currentLayout === 'grid') {
+      container.className = 'masonry';
+      container.innerHTML = filtered.map(ideaCard).join('');
+    } else {
+      container.className = '';
+      container.innerHTML = filtered.map(ideaRow).join('');
+    }
+  }
+  updateCounts();
+}
+
+// ============ RENDER DASHBOARD ============
+function renderDashboard() {
+  updateCounts();
+
+  // Stats
+  const total = ideas.length;
+  const yt = ideas.filter(i=>i.platform==='youtube').length;
+  const tt = ideas.filter(i=>i.platform==='tiktok').length;
+  const ri = ideas.filter(i=>i.platform==='reels').length;
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="card-shadow bg-surface-container-lowest rounded-card border border-outline-variant/30 p-4 flex items-center gap-4 cursor-pointer" onclick="switchViewByName('all')">
+      <div class="w-12 h-12 rounded-card flex items-center justify-center" style="background:#e5eeff">
+        <span class="material-symbols-outlined fill-icon" style="color:#002045;font-size:22px">lightbulb</span>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Tổng ý tưởng</p>
+        <p class="text-2xl font-headline font-bold text-primary">${total}</p>
+      </div>
+    </div>
+    <div class="card-shadow bg-surface-container-lowest rounded-card border border-outline-variant/30 p-4 flex items-center gap-4 cursor-pointer" onclick="switchViewByName('youtube')">
+      <div class="w-12 h-12 rounded-card flex items-center justify-center" style="background:#fff0f0">
+        <span class="material-symbols-outlined fill-icon" style="color:#c62828;font-size:22px">smart_display</span>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">YouTube</p>
+        <p class="text-2xl font-headline font-bold" style="color:#c62828">${yt}</p>
+      </div>
+    </div>
+    <div class="card-shadow bg-surface-container-lowest rounded-card border border-outline-variant/30 p-4 flex items-center gap-4 cursor-pointer" onclick="switchViewByName('tiktok')">
+      <div class="w-12 h-12 rounded-card flex items-center justify-center" style="background:#f0f0ff">
+        <span class="material-symbols-outlined fill-icon" style="color:#1a1a2e;font-size:22px">music_note</span>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">TikTok</p>
+        <p class="text-2xl font-headline font-bold" style="color:#1a1a2e">${tt}</p>
+      </div>
+    </div>
+    <div class="card-shadow bg-surface-container-lowest rounded-card border border-outline-variant/30 p-4 flex items-center gap-4 cursor-pointer" onclick="switchViewByName('reels')">
+      <div class="w-12 h-12 rounded-card flex items-center justify-center" style="background:#fff0fa">
+        <span class="material-symbols-outlined fill-icon" style="color:#8e1f8e;font-size:22px">video_camera_back</span>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Reels</p>
+        <p class="text-2xl font-headline font-bold" style="color:#8e1f8e">${ri}</p>
+      </div>
+    </div>
+  `;
+
+  // Pipeline
+  const pipeline = [
+    { status:'idea',       label:'Ý tưởng',  icon:'lightbulb',     color:'#1960a3', bg:'#e5eeff' },
+    { status:'inprogress', label:'Đang làm', icon:'edit_note',     color:'#e65100', bg:'#fff3e0' },
+    { status:'filmed',     label:'Đã quay',  icon:'videocam',      color:'#2e7d32', bg:'#e8f5e9' },
+    { status:'published',  label:'Đã đăng',  icon:'rocket_launch', color:'#283593', bg:'#e8eaf6' },
+  ];
+  document.getElementById('pipeline-grid').innerHTML = pipeline.map(p => {
+    const cnt = ideas.filter(i=>i.status===p.status).length;
+    const pct = total ? Math.round(cnt/total*100) : 0;
+    return `
+    <div class="card-shadow bg-surface-container-lowest rounded-card border border-outline-variant/30 p-4 cursor-pointer" onclick="switchViewByName('status-${p.status}')">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-9 h-9 rounded-btn flex items-center justify-center" style="background:${p.bg}">
+          <span class="material-symbols-outlined fill-icon" style="color:${p.color};font-size:18px">${p.icon}</span>
+        </div>
+        <span class="text-sm font-bold text-on-surface">${p.label}</span>
+        <span class="ml-auto text-xl font-headline font-bold" style="color:${p.color}">${cnt}</span>
+      </div>
+      <div class="w-full h-1.5 bg-surface-container-high rounded-chip overflow-hidden">
+        <div class="h-full rounded-chip transition-all" style="width:${pct}%;background:${p.color}"></div>
+      </div>
+      <p class="text-xs text-on-surface-variant mt-1">${pct}% tổng số</p>
+    </div>`;
+  }).join('');
+
+  // Recent ideas (last 6)
+  const recent = [...ideas].sort((a,b)=>b.created-a.created).slice(0,6);
+  document.getElementById('recent-ideas').innerHTML = recent.map(ideaCard).join('');
+}
+
+// ============ UPDATE SIDEBAR COUNTS ============
+function updateCounts() {
+  document.getElementById('count-youtube').textContent = ideas.filter(i=>i.platform==='youtube').length;
+  document.getElementById('count-tiktok').textContent = ideas.filter(i=>i.platform==='tiktok').length;
+  document.getElementById('count-reels').textContent = ideas.filter(i=>i.platform==='reels').length;
+}
+
+// ============ QUICK CAPTURE ============
+function openQuickCapture() {
+  document.getElementById('quick-capture').classList.remove('hidden');
+  setTimeout(() => document.getElementById('quick-text').focus(), 50);
+}
+function closeQuickCapture(e) {
+  if (!e || e.target === document.getElementById('quick-capture'))
+    document.getElementById('quick-capture').classList.add('hidden');
+}
+function quickCaptureKey(e) {
+  if (e.ctrlKey && e.key === 'Enter') quickSave('all');
+}
+function quickSave(platform) {
+  const text = document.getElementById('quick-text').value.trim();
+  if (!text) return;
+  const idea = {
+    id: uid(), title: text, desc: '', platform,
+    status: 'idea', priority: 'medium', tags: [], notes: '',
+    created: Date.now()
+  };
+  ideas.unshift(idea);
+  save();
+  document.getElementById('quick-text').value = '';
+  document.getElementById('quick-capture').classList.add('hidden');
+  showToast('✅ Ý tưởng đã được lưu!');
+  renderDashboard();
+  if (currentView !== 'dashboard') renderIdeas();
+}
+
+// ============ ADD/EDIT MODAL ============
+function openModal(idea) {
+  document.getElementById('idea-modal').classList.remove('hidden');
+  if (idea) {
+    document.getElementById('modal-title').textContent = 'Chỉnh sửa ý tưởng';
+    document.getElementById('modal-save-text').textContent = 'Lưu thay đổi';
+    document.getElementById('idea-id').value = idea.id;
+    document.getElementById('idea-title').value = idea.title;
+    document.getElementById('idea-desc').value = idea.desc || '';
+    document.getElementById('idea-platform').value = idea.platform;
+    document.getElementById('idea-status').value = idea.status;
+    document.getElementById('idea-priority').value = idea.priority;
+    document.getElementById('idea-tags').value = (idea.tags||[]).join(', ');
+    document.getElementById('idea-notes').value = idea.notes || '';
+  } else {
+    document.getElementById('modal-title').textContent = 'Thêm ý tưởng mới';
+    document.getElementById('modal-save-text').textContent = 'Lưu ý tưởng';
+    document.getElementById('idea-id').value = '';
+    document.getElementById('idea-title').value = '';
+    document.getElementById('idea-desc').value = '';
+    document.getElementById('idea-platform').value = 'youtube';
+    document.getElementById('idea-status').value = 'idea';
+    document.getElementById('idea-priority').value = 'medium';
+    document.getElementById('idea-tags').value = '';
+    document.getElementById('idea-notes').value = '';
+  }
+  setTimeout(() => document.getElementById('idea-title').focus(), 50);
+}
+function closeModal() {
+  document.getElementById('idea-modal').classList.add('hidden');
+}
+function saveIdea() {
+  const title = document.getElementById('idea-title').value.trim();
+  if (!title) { document.getElementById('idea-title').focus(); return; }
+
+  const id = document.getElementById('idea-id').value;
+  const rawTags = document.getElementById('idea-tags').value;
+  const tags = rawTags ? rawTags.split(',').map(t=>t.trim()).filter(Boolean) : [];
+  const data = {
+    title,
+    desc: document.getElementById('idea-desc').value.trim(),
+    platform: document.getElementById('idea-platform').value,
+    status: document.getElementById('idea-status').value,
+    priority: document.getElementById('idea-priority').value,
+    tags,
+    notes: document.getElementById('idea-notes').value.trim(),
+  };
+
+  if (id) {
+    const idx = ideas.findIndex(i=>i.id===id);
+    if (idx >= 0) ideas[idx] = { ...ideas[idx], ...data };
+    showToast('✏️ Đã cập nhật ý tưởng!');
+  } else {
+    ideas.unshift({ id: uid(), created: Date.now(), ...data });
+    showToast('✅ Đã thêm ý tưởng!');
+  }
+  save();
+  closeModal();
+  if (currentView === 'dashboard') renderDashboard();
+  else renderIdeas();
+}
+
+function editIdea(id) {
+  const idea = ideas.find(i=>i.id===id);
+  if (idea) openModal(idea);
+}
+
+// ============ CHANGE STATUS (quick cycle) ============
+function changeStatus(id) {
+  const order = ['idea','inprogress','filmed','published'];
+  const idea = ideas.find(i=>i.id===id);
+  if (!idea) return;
+  const cur = order.indexOf(idea.status);
+  idea.status = order[(cur+1) % order.length];
+  save();
+  showToast('🔄 Đã đổi trạng thái!');
+  if (currentView === 'dashboard') renderDashboard();
+  else renderIdeas();
+}
+
+// ============ DELETE ============
+function askDelete(id) {
+  deleteTargetId = id;
+  document.getElementById('delete-modal').classList.remove('hidden');
+}
+function closeDeleteModal() {
+  deleteTargetId = null;
+  document.getElementById('delete-modal').classList.add('hidden');
+}
+document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+  if (!deleteTargetId) return;
+  ideas = ideas.filter(i=>i.id!==deleteTargetId);
+  save();
+  closeDeleteModal();
+  showToast('🗑️ Đã xóa ý tưởng!');
+  if (currentView === 'dashboard') renderDashboard();
+  else renderIdeas();
+});
+
+// ============ KEYBOARD SHORTCUTS ============
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.code === 'Space') {
+    e.preventDefault();
+    openQuickCapture();
+  }
+  if (e.key === 'Escape') {
+    closeModal();
+    closeQuickCapture();
+    closeDeleteModal();
+  }
+  if (e.ctrlKey && e.key === 'n') {
+    e.preventDefault();
+    openModal();
+  }
+});
+
+// Close modals on backdrop click
+document.getElementById('idea-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.getElementById('delete-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeDeleteModal();
+});
+
+// Add buttons
+document.getElementById('btn-add-main').addEventListener('click', openModal);
+
+// ============ INIT ============
+renderDashboard();
+</script>
+</body>
+</html>
